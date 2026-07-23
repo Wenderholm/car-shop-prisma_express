@@ -1,4 +1,4 @@
-import { checkAuth } from "./auth.js";
+import { loadCurrentUser } from "./auth.js";
 import { getRequiredElement } from "../dom.js";
 import { apiRequest, getErrorMessage } from "../services/api.js";
 import { getCurrentUser } from "../state.js";
@@ -212,6 +212,13 @@ export function registerCarFormListeners(): void {
           body: JSON.stringify(payload),
         });
 
+        // w tym miejscu wyczyszczenie formularza po dodaniu samochodu, aby nie pozostawały w nim dane
+        // sprawdzenie, czy addCarForm jest instancją HTMLFormElement, a następnie wywołanie metody reset()
+        // w celu wyczyszczenia formularza. bez tego sam addCarForm = document.getElementById("addCarForm");
+        // jest HTMLElement i tu nie ma reset() i nie działałoby, dlatego sprawdzamy instancję
+        if (addCarForm instanceof HTMLFormElement) {
+          addCarForm.reset();
+        }
         showMessage("Samochód dodany", "success");
         await loadCars("cars-list");
       } catch (error) {
@@ -234,7 +241,7 @@ export function registerCarFormListeners(): void {
         await apiRequest<Car>(`/cars/${carId}/buy`, { method: "POST" });
         showMessage("Samochód zakupiony", "success");
         await loadCars("cars-list-buy", false, false);
-        await checkAuth();
+        await loadCurrentUser();
       } catch (error) {
         showMessage(getErrorMessage(error, "Błąd zakupu samochodu"), "error");
       }

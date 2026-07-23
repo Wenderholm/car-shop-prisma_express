@@ -1,7 +1,7 @@
 export type Role = "admin" | "user";
 
 export interface User {
-  id: string;
+  id: number;
   username: string;
   password: string;
   role: Role;
@@ -9,17 +9,17 @@ export interface User {
 }
 
 export interface SafeUser {
-  id: string;
+  id: number;
   username: string;
   role: Role;
   balance: number;
 }
 
 export interface Car {
-  id: string;
+  id: number;
   model: string;
   price: number;
-  ownerId: string | null;
+  ownerId: number | null;
 }
 export interface CarWithOwnerName extends Car {
   ownerName: string | null;
@@ -52,13 +52,13 @@ export interface UpdateUserRequest {
 export interface CreateCarRequest {
   model: string;
   price: number;
-  ownerId?: string | null;
+  ownerId?: number | null;
 }
 
 export interface UpdateCarRequest {
   model?: string;
   price?: number;
-  ownerId?: string | null;
+  ownerId?: number | null;
 }
 
 export interface ApiErrorResponse {
@@ -67,6 +67,6 @@ export interface ApiErrorResponse {
 
 export interface CarBoughtEvent {
   event: string;
-  carId: string;
-  buyerId: string;
+  carId: number;
+  buyerId: number;
 }

@@ -2,14 +2,14 @@ import type { IncomingMessage, ServerResponse } from "http";
 
 const AUTH_COOKIE_NAME = "auth_token";
 
-export function generateToken(userId: string): string {
-  return Buffer.from(userId, "utf8").toString("base64url");
+export function generateToken(userId: number): string {
+  return Buffer.from(String(userId), "utf8").toString("base64url");
 }
 
-export function getUserIdFromToken(token: string): string | null {
+export function getUserIdFromToken(token: string): number | null {
   try {
     const userId = Buffer.from(token, "base64url").toString("utf8");
-    return userId || null;
+    return userId ? Number(userId) : null;
   } catch {
     return null;
   }

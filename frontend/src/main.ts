@@ -1,4 +1,4 @@
-import { checkAuth, registerAuthFormListeners } from "./features/auth.js";
+import { loadCurrentUser, registerAuthFormListeners } from "./features/auth.js";
 import { registerCarFormListeners } from "./features/cars.js";
 import { registerUserFormListeners } from "./features/users.js";
 import { route } from "./router.js";
@@ -18,7 +18,7 @@ function setupEventListeners(): void {
 
 window.addEventListener("load", async () => {
   // sprawdzenie czy uzytkownik jest zalogowany i ustawienie odpowiednich elementów w nawigacji
-  await checkAuth();
+  await loadCurrentUser();
   setupEventListeners();
   //
   setupSSE();

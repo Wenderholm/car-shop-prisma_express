@@ -77,7 +77,7 @@ async function deleteUser(id: string): Promise<void> {
 
 export async function loadAdminUsers(): Promise<void> {
   try {
-    const users = (await apiRequest<SafeUser[]>("/users")) ?? [];
+    const users = (await apiRequest<SafeUser[]>("/admin/users")) ?? [];
     const currentUser = getCurrentUser();
 
     let html = "";
@@ -136,7 +136,9 @@ export function registerUserFormListeners(): void {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, role, balance }),
         });
-
+        if (editUserForm instanceof HTMLFormElement) {
+          editUserForm.reset();
+        }
         showMessage("Użytkownik zaktualizowany", "success");
         getRequiredElement<HTMLDivElement>("editUserSection").style.display =
           "none";

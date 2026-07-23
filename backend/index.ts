@@ -3,11 +3,34 @@ import { createServer, type IncomingMessage, type ServerResponse } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { handleApiRequest } from "./routes.js";
+import pool, { getUsers } from "./db.js";
 
 const PORT = process.env.PORT ?? 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const frontendDir = path.resolve(process.cwd(), "frontend");
+
+// testowanie polaczenia z PostgreSQL
+async function testConnection(): Promise<void> {
+  try {
+    const result = await pool.query("SELECT NOW()");
+    console.log("Polaczono z PostgreSQL");
+    console.log("Czas bazy:", result.rows[0].now);
+  } catch (error) {
+    console.error("Blad polaczenia z PostgreSQL:", error);
+  }
+}
+async function testGetUsers(): Promise<void> {
+  try {
+    console.log("Start testGetUsers");
+
+    const users = await getUsers();
+
+    console.log("Users:", users);
+  } catch (error) {
+    console.error("Blad pobierania userow:", error);
+  }
+}
 
 const server = createServer(
   async (req: IncomingMessage, res: ServerResponse) => {
@@ -52,7 +75,8 @@ const server = createServer(
 server.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
-
+testConnection();
+testGetUsers();
 async function sendStaticFile(
   res: ServerResponse,
   filePath: string,

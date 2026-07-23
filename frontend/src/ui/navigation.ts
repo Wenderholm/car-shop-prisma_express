@@ -30,11 +30,13 @@ export function renderNav(): void {
 }
 
 export function showView(viewId: string): void {
+  // zbiera wszystkie elementy z klasą "view" i ustawia ich display na "none"
   const views = document.querySelectorAll<HTMLElement>(".view");
   views.forEach((view) => {
     view.style.display = "none";
   });
-
+  // ustawia display na "block" dla elementu o podanym viewId
+  // viewId jest przekazywany jako argument funkcji showView
   const activeView = document.getElementById(viewId);
   if (activeView) {
     activeView.style.display = "block";

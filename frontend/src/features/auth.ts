@@ -5,19 +5,20 @@ import type { SafeUser } from "../../../shared/types.js";
 import { showMessage } from "../ui/feedback.js";
 import { renderNav } from "../ui/navigation.js";
 
-export async function checkAuth(): Promise<void> {
-  try {
-    const data = await apiRequest<SafeUser | SafeUser[]>("/users");
+// opis auth.ts - odpowiedzialny jest za
+// sprawdzenie autoryzacji uzyrkownika -> loadCurrentUser()
+// zaladowanie profilu uzytkownika -> loadProfile()
+// rejestracja nasluchiwania formularzy logowania, rejestracji i aktualizacji profilu -> registerAuthFormListeners()
+// wylogowanie uzytkownika -> logout()
 
-    if (Array.isArray(data)) {
-      setCurrentUser(data.find((user) => user.role === "admin") ?? null);
-    } else {
-      setCurrentUser(data ?? null);
-    }
+export async function loadCurrentUser(): Promise<void> {
+  try {
+    //ustawiamy aktualnego uzytkownika w pamieci przegladarki
+    const user = await apiRequest<SafeUser>("/users");
+    setCurrentUser(user);
   } catch {
     setCurrentUser(null);
   }
-
   renderNav();
 }
 
@@ -40,7 +41,7 @@ export async function loadProfile(): Promise<void> {
     );
   }
 }
-
+// formularz logowania i rejestracji
 export function registerAuthFormListeners(): void {
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
@@ -58,9 +59,13 @@ export function registerAuthFormListeners(): void {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, password }),
         });
-
+        // resetujemy formularz po zalogowaniu HTMLFormElement pozwala na wywołanie metody reset() tylko wtedy, gdy element jest formularzem, dlatego sprawdzamy instancję
+        if (loginForm instanceof HTMLFormElement) {
+          loginForm.reset();
+        }
         showMessage("Zalogowano pomyślnie", "success");
-        await checkAuth();
+
+        await loadCurrentUser();
         window.location.hash = "#home";
       } catch (error) {
         showMessage(getErrorMessage(error, "Błąd logowania"), "error");
@@ -85,6 +90,9 @@ export function registerAuthFormListeners(): void {
           body: JSON.stringify({ username, password }),
         });
 
+        if (registerForm instanceof HTMLFormElement) {
+          registerForm.reset();
+        }
         showMessage(
           "Rejestracja powiodła się, możesz się zalogować",
           "success",
@@ -96,6 +104,7 @@ export function registerAuthFormListeners(): void {
     });
   }
 
+  // obsługa formularza aktualizacji profilu
   const profileForm = document.getElementById("profileForm");
   if (profileForm) {
     profileForm.addEventListener("submit", async (event) => {
@@ -127,8 +136,12 @@ export function registerAuthFormListeners(): void {
           }),
         });
 
+        if (profileForm instanceof HTMLFormElement) {
+          profileForm.reset();
+        }
+
         showMessage("Profil zaktualizowany", "success");
-        await checkAuth();
+        await loadCurrentUser();
         await loadProfile();
       } catch (error) {
         showMessage(
