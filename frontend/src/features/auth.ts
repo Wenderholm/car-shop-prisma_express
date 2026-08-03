@@ -54,7 +54,7 @@ export function registerAuthFormListeners(): void {
         getRequiredElement<HTMLInputElement>("loginPassword").value;
 
       try {
-        await apiRequest<SafeUser>("/login", {
+        await apiRequest<SafeUser>("/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, password }),
@@ -84,7 +84,7 @@ export function registerAuthFormListeners(): void {
         getRequiredElement<HTMLInputElement>("regPassword").value;
 
       try {
-        await apiRequest<SafeUser>("/register", {
+        await apiRequest<SafeUser>("/auth/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, password }),
@@ -155,7 +155,7 @@ export function registerAuthFormListeners(): void {
 
 export async function logout(): Promise<void> {
   try {
-    await apiRequest<{ status: string }>("/logout", { method: "POST" });
+    await apiRequest<{ status: string }>("/auth/logout", { method: "POST" });
   } catch {
     // UI czyścimy nawet wtedy, gdy serwer nie odpowiedział.
   }

@@ -195,6 +195,33 @@
           <input type="number" id="fundAmount" placeholder="Kwota" required />
           <button type="submit">Zasil konto</button>
         </form>
+
+        <h3>Dodaj użytkownika</h3>
+        <form id="addUserForm">
+          <input
+            type="text"
+            id="newUserUsername"
+            placeholder="Username"
+            required
+          />
+          <input
+            type="password"
+            id="newUserPassword"
+            placeholder="Password"
+            required
+          />
+          <input
+            type="number"
+            id="newUserBalance"
+            placeholder="Saldo"
+            required
+          />
+          <select name="role" id="newUserRole" required>
+            <option value="user" id="newUserRoleUser">Użytkownik</option>
+            <option value="admin" id="newUserRoleAdmin">Administrator</option>
+          </select>
+          <button type="submit">Dodaj użytkownika</button>
+        </form>
       </section>
     </main>
 

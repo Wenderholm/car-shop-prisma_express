@@ -129,12 +129,13 @@ export async function loadOwnerOptions(): Promise<void> {
     return;
   }
 
-  const users = (await apiRequest<SafeUser[]>("/users")) ?? [];
+  const users = (await apiRequest<SafeUser[]>("/users/admin")) ?? [];
 
-  ownerSelect.innerHTML = `
-    <option value="">Brak właściciela</option>
-    ${users.map((user) => `<option value="${user.id}">${user.username}</option>`).join("")}
-  `;
+  ownerSelect.innerHTML =
+    '<option value="">Brak właściciela</option>' +
+    users
+      .map((user) => `<option value="${user.id}">${user.username}</option>`)
+      .join("");
 
   ownerSelect.style.display = "block";
 }
@@ -204,7 +205,10 @@ export function registerCarFormListeners(): void {
         currentUser?.role === "admin"
           ? { model, price, ownerId }
           : { model, price };
-
+      if (!model || Number.isNaN(price) || price <= 0) {
+        showMessage("Podaj poprawny model i cenę", "error");
+        return;
+      }
       try {
         await apiRequest<Car>("/cars", {
           method: "POST",

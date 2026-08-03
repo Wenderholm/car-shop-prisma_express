@@ -77,7 +77,8 @@ async function deleteUser(id: string): Promise<void> {
 
 export async function loadAdminUsers(): Promise<void> {
   try {
-    const users = (await apiRequest<SafeUser[]>("/admin/users")) ?? [];
+    const users = (await apiRequest<SafeUser[]>("/users/admin")) ?? [];
+    console.log("usersy", users);
     const currentUser = getCurrentUser();
 
     let html = "";
@@ -193,4 +194,42 @@ export function registerUserFormListeners(): void {
       }
     });
   }
+
+  document
+    .getElementById("addUserForm")
+    ?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const username =
+        getRequiredElement<HTMLInputElement>("newUserUsername").value.trim();
+      const password =
+        getRequiredElement<HTMLInputElement>("newUserPassword").value;
+      const balance = Number.parseFloat(
+        getRequiredElement<HTMLInputElement>("newUserBalance").value,
+      );
+      const role = getRequiredElement<HTMLSelectElement>("newUserRole").value;
+
+      if (!username || !password || Number.isNaN(balance) || balance < 0) {
+        showMessage(
+          "Username, password, balance i role sa wymagane. Balance musi byc wieksze niz 0",
+          "error",
+        );
+        return;
+      }
+
+      await apiRequest("/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username,
+          password,
+          balance,
+          role,
+        }),
+      });
+
+      await loadAdminUsers();
+    });
 }
