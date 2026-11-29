@@ -54,7 +54,7 @@ W głównym katalogu projektu należy utworzyć plik `.env`:
 ```env
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
-POSTGRES_DB=carshop
+POSTGRES_DB=mydb
 POSTGRES_PORT=5432
 
 PGADMIN_EMAIL=admin@admin.com
@@ -106,6 +106,17 @@ Po uruchomieniu kontenerów aplikacja jest dostępna pod adresem:
 http://localhost:3000
 ```
 
+### Przykładowi użytkownicy aplikacji
+
+Dane użytkowników są dodawane podczas pierwszej inicjalizacji bazy przez plik
+`database/init.sql`.
+
+| Użytkownik | Hasło | Rola |
+|---|---|---|
+| `Roman` | `password123` | `user` |
+| `Xawier` | `securepass` | `user` |
+| `Admin` | `adminpass` | `admin` |
+
 ## Dostęp do pgAdmin
 
 Panel pgAdmin jest dostępny pod adresem:
@@ -146,7 +157,7 @@ W zakładce `Connection`:
 ```text
 Host name/address: postgres
 Port: 5432
-Maintenance database: carshop
+Maintenance database: mydb
 Username: postgres
 Password: postgres
 ```
@@ -202,21 +213,21 @@ Tabele można sprawdzić bezpośrednio z terminala:
 
 ```bash
 docker exec -it car_shop_postgres \
-  psql -U postgres -d carshop -c "\dt"
+  psql -U postgres -d mydb -c "\dt"
 ```
 
 Dane użytkowników:
 
 ```bash
 docker exec -it car_shop_postgres \
-  psql -U postgres -d carshop -c "SELECT * FROM users;"
+  psql -U postgres -d mydb -c "SELECT * FROM users;"
 ```
 
 Dane samochodów:
 
 ```bash
 docker exec -it car_shop_postgres \
-  psql -U postgres -d carshop -c "SELECT * FROM cars;"
+  psql -U postgres -d mydb -c "SELECT * FROM cars;"
 ```
 
 ## Logi
@@ -353,7 +364,7 @@ DB_HOST=postgres
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=postgres
-DB_NAME=carshop
+DB_NAME=mydb
 ```
 
 Schemat komunikacji:

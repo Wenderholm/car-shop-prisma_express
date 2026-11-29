@@ -18,4 +18,4 @@ RUN npm run build
 EXPOSE 3000
 
 # Uruchamiamy aplikację
-CMD ["npm", "start"]
+CMD ["node", "--watch", "dist/backend/index.js"]
